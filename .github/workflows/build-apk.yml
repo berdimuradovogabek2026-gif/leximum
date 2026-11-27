@@ -1,5 +1,19 @@
+name: Build APK
+
+on:
+workflow_dispatch:
+push:
+branches:
+- main
+- master
+
+jobs:
+build:
+name: Build LEXIMUM APK
+runs-on: ubuntu-latest
+
 steps:
-  - name: Checkout project
+  - name: Checkout
     uses: actions/checkout@v4
 
   - name: Setup Java
@@ -8,18 +22,15 @@ steps:
       distribution: temurin
       java-version: '17'
 
-  - name: Setup Android SDK
+  - name: Setup Android
     uses: android-actions/setup-android@v3
-    with:
-      packages: |
-        platform-tools
 
   - name: Setup Gradle
     uses: gradle/actions/setup-gradle@v4
     with:
       gradle-version: '8.7'
 
-  - name: Build debug APK
+  - name: Build APK
     run: gradle assembleDebug --stacktrace
 
   - name: Upload APK
